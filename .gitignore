@@ -1,0 +1,8 @@
+sogs.ini
+uwsgi.ini
+key_x25519
+*.db
+uploads/
+.env
+*.env
+secrets*.txt

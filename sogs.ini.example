@@ -1,0 +1,25 @@
+; Reference only. entrypoint.sh generates the real sogs.ini from environment variables,
+; so do NOT put real passwords in this file.
+
+[db]
+; From DATABASE_URL. Write any "%" in a password as "%%".
+url = postgresql://USER:PASSWORD@HOST:5432/DBNAME?sslmode=require
+
+[crypto]
+; 32 raw bytes, written from SOGS_PRIVATE_KEY.
+key_file = key_x25519
+
+[net]
+; From BASE_URL. Must match the public address exactly.
+base_url = https://your-app.onrender.com
+; Empty = no public OxenMQ port (web hosts only route HTTP).
+omq_listen =
+omq_internal = ipc://./omq.sock
+
+[files]
+; From UPLOAD_EXPIRY_DAYS.
+expiry = 15
+
+[log]
+; From LOG_LEVEL. DEBUG can print your database password into the logs.
+level = WARNING
