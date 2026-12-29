@@ -30,7 +30,8 @@ RUN set -eu; \
     useradd --system --create-home --home-dir /data sogs
 
 # Fail the build (not the live server) if a library is missing or incompatible.
-RUN python3 -c "import oxenmq, oxenc, session_util.onionreq, psycopg2, uwsgidecorators; from session_util import xed25519"
+# Note: uwsgidecorators imports the embedded `uwsgi` module, which only exists inside a running uWSGI process.
+RUN python3 -c "import importlib.util, oxenmq, oxenc, session_util.onionreq, psycopg2; from session_util import xed25519; assert importlib.util.find_spec('uwsgidecorators') is not None"
 
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 # Strip Windows line endings in case the file was edited on Windows.
