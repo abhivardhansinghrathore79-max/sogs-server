@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: sogs-server
+    runtime: docker
+    region: singapore
+    plan: free
+    healthCheckPath: /
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SOGS_PRIVATE_KEY
+        sync: false
+      - key: ROOM_TOKEN
+        value: lobby
+      - key: ROOM_NAME
+        value: My Community
+      - key: ADMIN_SESSION_ID
+        sync: false
